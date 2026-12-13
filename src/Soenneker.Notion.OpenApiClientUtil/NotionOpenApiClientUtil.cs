@@ -18,9 +18,10 @@ public sealed class NotionOpenApiClientUtil : INotionOpenApiClientUtil
 
     public NotionOpenApiClientUtil(INotionOpenApiHttpClient httpClientUtil)
     {
-        _client = new AsyncSingleton<NotionOpenApiClient>(async token =>
+        _client = new AsyncSingleton<NotionOpenApiClient>(httpClientUtil, static async (state, token) =>
         {
-            HttpClient httpClient = await httpClientUtil.Get(token).NoSync();
+            var clientProvider = (INotionOpenApiHttpClient)state;
+            HttpClient httpClient = await clientProvider.Get(token).NoSync();
 
             var requestAdapter = new HttpClientRequestAdapter(new AnonymousAuthenticationProvider(), httpClient: httpClient);
 
