@@ -44,7 +44,7 @@
     </ItemGroup>
 
     <ItemGroup>
-        <PackageReference Include="Soenneker.Notion.HttpClients" Version="11.0.218" />
+        <PackageReference Include="Soenneker.Notion.HttpClients" Version="11.0.219" />
         <PackageReference Include="Soenneker.Notion.OpenApiClient" Version="11.0.177" />
     </ItemGroup>
 </Project>
