@@ -14,6 +14,7 @@ namespace Soenneker.Notion.OpenApiClientUtil;
 /// <inheritdoc cref="INotionOpenApiClientUtil" />
 public sealed class NotionOpenApiClientUtil : INotionOpenApiClientUtil
 {
+    private static readonly AnonymousAuthenticationProvider _authenticationProvider = new();
     private readonly AsyncSingleton<NotionOpenApiClient> _client;
 
     public NotionOpenApiClientUtil(INotionOpenApiHttpClient httpClientUtil)
@@ -23,7 +24,7 @@ public sealed class NotionOpenApiClientUtil : INotionOpenApiClientUtil
             var clientProvider = (INotionOpenApiHttpClient)state;
             HttpClient httpClient = await clientProvider.Get(token).NoSync();
 
-            var requestAdapter = new HttpClientRequestAdapter(new AnonymousAuthenticationProvider(), httpClient: httpClient);
+            var requestAdapter = new HttpClientRequestAdapter(_authenticationProvider, httpClient: httpClient);
 
             return new NotionOpenApiClient(requestAdapter);
         });
